@@ -35,11 +35,16 @@ export default async function Command() {
 
     // Dashboard is not running on this port
     // Only try to start it locally if the endpoint is localhost
-    const isLocal = hostname === "127.0.0.1" || hostname === "localhost" || hostname === "0.0.0.0";
+    const isLocal =
+      hostname === "127.0.0.1" ||
+      hostname === "localhost" ||
+      hostname === "0.0.0.0";
 
     if (!isLocal) {
       // Remote endpoint - can't start dashboard remotely
-      throw new Error(`Dashboard is not running on ${hostname}:9119. Please start it manually on the remote machine.`);
+      throw new Error(
+        `Dashboard is not running on ${hostname}:9119. Please start it manually on the remote machine.`,
+      );
     }
 
     // Start dashboard locally
@@ -99,7 +104,7 @@ async function checkPort(host: string, port: number): Promise<boolean> {
 async function waitForPort(
   host: string,
   port: number,
-  options: { timeout: number; interval?: number }
+  options: { timeout: number; interval?: number },
 ): Promise<void> {
   const { timeout, interval = 500 } = options;
   const start = Date.now();
@@ -111,7 +116,7 @@ async function waitForPort(
   }
 
   throw new Error(
-    `Dashboard did not become available on ${host}:${port} within ${timeout}ms. Try running: hermes dashboard`
+    `Dashboard did not become available on ${host}:${port} within ${timeout}ms. Try running: hermes dashboard`,
   );
 }
 
