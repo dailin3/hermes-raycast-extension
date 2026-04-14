@@ -5,8 +5,7 @@
   "description": "Chat with your local Hermes AI assistant",
   "icon": "icon.png",
   "author": "dailin4321",
-  "contributors": [
-  ],
+  "contributors": [],
   "categories": [
     "Productivity",
     "Developer Tools"
@@ -79,7 +78,7 @@
       "title": "Model Name",
       "description": "Model identifier for API requests",
       "type": "textfield",
-      "default": "hermes-agent",
+      "default": "",
       "required": false
     }
   ],
